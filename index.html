@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XI-TJKT SMKN 3 PEMATANGSIANTAR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+        :root {
+            --primary-color: #050505;
+            --accent-color: #00d2ff;
+            --text-light: #e2e8f0;
+            --white: #ffffff;
+            --wa-color: #25D366;
+            --ig-color: #E1306C;
+            --glass: rgba(255, 255, 255, 0.03);
+            --primary-glow: #00d2ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { 
+            scroll-behavior: smooth; 
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            color: var(--text-light);
+            line-height: 1.6;
+            background-color: var(--primary-color);
+            overflow-x: hidden;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background iframe {
+            width: 100vw; height: 56.25vw;
+            min-height: 100vh; min-width: 177.77vh;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0.35;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 20%, #050505 100%);
+            z-index: -1;
+        }
+
+        nav {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        .logo-section { display: flex; align-items: center; }
+        .logo-img { height: 50px; width: auto; margin-right: 12px; filter: drop-shadow(0 0 5px var(--accent-color)); border-radius: 5px; }
+        .school-name { font-weight: 800; font-size: 0.9rem; color: var(--white); text-transform: uppercase; line-height: 1.2; }
+
+        header {
+            text-align: center;
+            padding: 150px 20px;
+            color: white;
+            position: relative;
+        }
+
+        header h1 { 
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 10vw, 6rem); 
+            margin: 0; 
+            letter-spacing: 8px; 
+            text-shadow: 0 0 20px var(--primary-glow), 0 0 40px var(--primary-glow); 
+            font-weight: 900;
+        }
+
+        header p { 
+            font-size: clamp(1rem, 3vw, 1.2rem); 
+            opacity: 0.8; 
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--accent-color);
+            margin-top: 10px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .wali-kelas-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            margin-top: -50px;
+        }
+
+        .card-wali {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            width: 100%;
+            max-width: 320px;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.1);
+            transition: 0.5s;
+        }
+
+        .card-wali:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.2);
+        }
+
+        .card-wali img {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            margin-bottom: 15px;
+            object-fit: cover;
+            box-shadow: 0 0 20px var(--accent-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 80px auto 40px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .section-title::after {
+            content: ''; width: 80px; height: 4px;
+            background: var(--accent-color);
+            position: absolute; bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .view-switcher { text-align: center; margin-bottom: 30px; }
+
+        .btn-switch {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--accent-color);
+            color: white;
+            padding: 10px 25px;
+            cursor: pointer;
+            margin: 0 5px;
+            border-radius: 50px;
+            transition: 0.3s;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        .btn-switch.active {
+            background: var(--accent-color);
+            box-shadow: 0 0 20px var(--accent-color);
+            color: #000;
+        }
+
+        .grid-siswa {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 20px;
+        }
+
+        @media (min-width: 600px) {
+            .grid-siswa { gap: 30px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+        }
+
+        .card-siswa {
+            background: var(--glass);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            backdrop-filter: blur(5px);
+        }
+
+        .card-siswa:hover { 
+            transform: translateY(-15px) scale(1.05); 
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 40px rgba(0, 210, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .pas-foto { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: grayscale(40%); transition: 0.5s; }
+        .card-siswa:hover .pas-foto { filter: grayscale(0%); }
+
+        .info-siswa { padding: 15px; text-align: center; }
+        .absen { font-size: 0.7rem; color: var(--accent-color); font-weight: bold; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+        .nama { font-size: 0.9rem; font-weight: 600; margin-top: 5px; color: var(--white); }
+
+        /* Tree Styles */
+        .tree-container { display: none; width: 100%; overflow-x: auto; padding: 40px 0; }
+        .tree-container.active { display: block; }
+        .tree { display: flex; justify-content: center; min-width: fit-content; }
+        .tree ul { padding-top: 20px; position: relative; display: flex; justify-content: center; padding-left: 0; }
+        .tree li { text-align: center; list-style-type: none; position: relative; padding: 20px 10px 0 10px; }
+        .tree li::before, .tree li::after{ content: ''; position: absolute; top: 0; right: 50%; border-top: 2px solid var(--accent-color); width: 50%; height: 20px; }
+        .tree li::after{ right: auto; left: 50%; border-left: 2px solid var(--accent-color); }
+        .tree li:only-child::after, .tree li:only-child::before { display: none; }
+        .tree li:only-child{ padding-top: 0; }
+        .tree li:first-child::before, .tree li:last-child::after{ border: 0 none; }
+        .tree li:last-child::before{ border-right: 2px solid var(--accent-color); border-radius: 0 5px 0 0; }
+        .tree li:first-child::after{ border-radius: 5px 0 0 0; }
+        .tree ul ul::before{ content: ''; position: absolute; top: 0; left: 50%; border-left: 2px solid var(--accent-color); width: 0; height: 20px; }
+
+        .tree-node {
+            border: 1px solid var(--accent-color);
+            padding: 12px 20px;
+            display: inline-block;
+            border-radius: 12px;
+            background: var(--glass);
+            color: var(--white);
+            min-width: 140px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tree-node:hover {
+            background: rgba(0, 210, 255, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 210, 255, 0.4);
+        }
+
+        .node-root { border: 2px solid #f1c40f; box-shadow: 0 0 15px rgba(241, 196, 15, 0.3); }
+        .node-leader { border: 1.5px solid #e74c3c; }
+
+        .grid-bersama {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-bersama { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .media-item {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #0f172a;
+            transition: 0.5s;
+        }
+
+        .media-item:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(0, 210, 255, 0.4); border-color: var(--accent-color); }
+
+        /* FOOTER STYLES */
+        .footer-custom {
+            background: rgba(5, 5, 5, 0.95);
+            padding: 60px 5% 40px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(0, 210, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-left { flex: 1; display: flex; align-items: center; min-width: 250px; }
+        .footer-logo { height: 80px; margin-right: 15px; filter: drop-shadow(0 0 5px var(--accent-color)); }
+        
+        .footer-center { text-align: center; flex: 1; min-width: 250px; }
+        .contact-title { font-family: 'Orbitron'; font-weight: bold; margin-bottom: 15px; display: block; letter-spacing: 2px; color: var(--white); }
+        
+        .social-icons { display: flex; justify-content: center; gap: 25px; }
+        .social-icons a { font-size: 2.2rem; transition: 0.4s; display: inline-block; }
+        .fa-whatsapp { color: var(--wa-color); }
+        .fa-instagram { color: var(--ig-color); }
+        
+        /* Animasi Ikon Sosmed Tetap dari index.html */
+        .social-icons a:hover { transform: translateY(-8px) rotate(8deg); filter: brightness(1.2); }
+
+        .footer-right { flex: 1; text-align: right; min-width: 250px; color: #7f8c8d; }
+
+        @media (max-width: 768px) {
+            .footer-custom { flex-direction: column; text-align: center; }
+            .footer-right { text-align: center; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+    </style>
+</head>
+<body>
+
+    <div class="video-background">
+        <iframe src="foto/background.jpg"="0"></iframe>
+    </div>
+    <div class="overlay"></div>
+
+<nav>
+    <div class="logo-section">
+        <img src="foto/logo.jpg" onerror="this.onerror=null; this.src='https://via.placeholder.com/50/00d2ff/ffffff?text=LOGO';" alt="Logo" class="logo-img">
+        <div class="school-name">SMKN 3<br>PEMATANGSIANTAR</div>
+    </div>
+    <div style="font-size: 0.8rem; font-weight: bold; color: var(--accent-color); letter-spacing: 2px; font-family: 'Orbitron';">XI-TJKT 2026</div>
+</nav>
+
+<header data-aos="zoom-out" data-aos-duration="2000">
+    <h1>XI-TJKT</h1>
+    <p>>_ Innovating the Future of Networking</p>
+</header>
+
+<div class="main-container">
+    <div class="wali-kelas-container" data-aos="fade-up">
+        <div class="card-wali">
+            <img src="foto/Jangan lupa sigma.jpg" onerror="this.onerror=null; this.src='https://via.placeholder.com/150/1e293b/ffffff?text=Guru'" alt="Wali Kelas">
+            <h3 style="font-family: 'Orbitron'; font-size: 1.1rem;">Manombang Tobing S.kom</h3>
+            <p style="color: var(--accent-color); margin-top: -5px; font-weight: bold; font-size: 0.8rem;">MASTER NETWORKING</p>
+        </div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">Struktur & Daftar Siswa</h2>
+
+    <div class="view-switcher" data-aos="fade-up">
+        <button class="btn-switch active" onclick="switchView('grid')">
+            <i class="fas fa-th-large"></i> Grid View
+        </button>
+        <button class="btn-switch" onclick="switchView('tree')">
+            <i class="fas fa-sitemap"></i> Tree View
+        </button>
+    </div>
+
+    <div class="grid-siswa" id="siswaContainer"></div>
+
+    <div class="tree-container" id="treeContainer">
+        <div class="tree">
+            <ul>
+                <li>
+                    <div class="tree-node node-root">
+                        <i class="fas fa-crown" style="color: gold;"></i><br>
+                        <strong>WALI KELAS</strong><br>
+                        <small>Manombang Tobing S.kom</small>
+                    </div>
+                    <ul>
+                        <li>
+                            <div class="tree-node node-leader">
+                                <i class="fas fa-user-shield"></i><br>
+                                <strong>Ketua Kelas</strong><br>
+                                <small>Kevin Prayoga</small>
+                            </div>
+                            <ul>
+                                <li>
+                                    <div class="tree-node">
+                                        <i class="fas fa-file-alt"></i><br>
+                                        <strong>Sekretaris</strong><br>
+                                        <small>Keisya Sainika</small>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="tree-node">
+                                        <i class="fas fa-wallet"></i><br>
+                                        <strong>Bendahara</strong><br>
+                                        <small>Fauziyah Eka Chairani Tanjung</small>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="tree-node">
+                                        <i class="fas fa-users"></i><br>
+                                        <strong>Anggota</strong><br>
+                                        <small>(Seluruh Siswa)</small>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">Galeri Foto</h2>
+    <div class="grid-bersama">
+        <img src="D:\OneDrive\Pictures\foto kelas\WhatsApp Image 2026-05-09 at 11.28.01.jpeg" class="media-item" data-aos="fade-right">
+        <img src="D:\OneDrive\Pictures\foto kelas\WhatsApp Image 2026-05-09 at 11.28.09.jpeg" class="media-item" data-aos="fade-left">
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">Dokumentasi Video</h2>
+    <div class="grid-bersama">
+        <video controls class="media-item" data-aos="flip-left">
+            <source src="D:\OneDrive\Pictures\foto kelas\WhatsApp Video 2026-05-09 at 11.28.10.mp4" type="video/mp4">
+        </video>
+        <video controls class="media-item" data-aos="flip-right">
+            <source src="D:\OneDrive\Pictures\foto kelas\WhatsApp Video 2026-05-09 at 11.28.16.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<footer class="footer-custom" data-aos="fade-up">
+    <div class="footer-left">
+        <img src="foto/sticker jurusan TJKT nih.jpg" alt="Logo Sekolah" class="footer-logo">
+        <div class="school-info">
+            <div class="school-name" style="font-family: 'Orbitron';">TJKT | SMK NEGERI 3<br>PEMATANGSIANTAR</div>
+            <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 5px;">JLN. RAYA MEDAN P.SIANTAR KM. 10,5, SUMATERA UTARA.</p>
+        </div>
+    </div>
+    <div class="footer-center">
+        <span class="contact-title">CONNECT WITH US</span>
+        <div class="social-icons">
+            <a href="https://whatsapp.com/channel/0029Vb7nUoAFSAsuq2MAkf1H" target="_blank" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com/ofc.xi.tkj_?igsh=MTN3dHQ4dTE2MjQ0Yw%3D%3D" target="_blank" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </div>
+    </div>
+    <div class="footer-right">
+        <p style="font-size: 0.7rem; opacity: 0.7;">&copy;2026 JANGAN DICONTOH❤️<br>
+        <span style="color: var(--accent-color); font-family: 'Orbitron';">Build with Network Spirit ⚡</span></p>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    const daftarSiswa = [
+        "Iman", "Akbar", "Fauzi", "Arya", "Aldi",
+        "Dika", "Fauri", "Dwiki", "Chandra", "Kevin",
+        "Rido", "Haikal", "Kevin", "Ephy", "Evi",
+        "Kerinda", "Kanaya", "Metha", "Rian", "Gita",
+        "Jihan", "Gloria", "Grescia", "Kesya", "Fauziyah",
+        "Aristia", "Syafa", "Syahwa", "Mayzura", "Dimas",
+        "Ferdion", "Ibnu", "Ziza", "Gideon",
+    ];
+
+    const container = document.getElementById('siswaContainer');
+
+    function switchView(type) {
+        const grid = document.getElementById('siswaContainer');
+        const tree = document.getElementById('treeContainer');
+        const btns = document.querySelectorAll('.btn-switch');
+
+        btns.forEach(b => b.classList.remove('active'));
+
+        if(type === 'grid') {
+            grid.style.display = 'grid';
+            tree.classList.remove('active');
+            btns[0].classList.add('active');
+        } else {
+            grid.style.display = 'none';
+            tree.classList.add('active');
+            btns[1].classList.add('active');
+        }
+        AOS.refresh();
+    }
+
+    if(container) {
+        daftarSiswa.forEach((nama, index) => {
+            const noAbsen = index + 1;
+            const card = document.createElement('div');
+            card.className = 'card-siswa';
+            
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-duration', '1000');
+            card.setAttribute('data-aos-delay', (index % 5) * 100);
+
+            card.innerHTML = `
+                <img src="foto/${noAbsen}.jpg" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x260/050505/00d2ff?text=NODE+${noAbsen}'" class="pas-foto">
+                <div class="info-siswa">
+                    <div class="absen">NODE_${noAbsen.toString().padStart(2, '0')}</div>
+                    <div class="nama">${nama || 'Siswa ' + noAbsen}</div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    AOS.init({ 
+        duration: 1200,
+        once: false,
+        mirror: true,
+        easing: 'ease-in-out'
+    });
+</script>
+
+</body>
+</html>
